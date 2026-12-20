@@ -26,7 +26,7 @@ Sister packs: [Compforge](https://github.com/LooSung/compforge) (frontend) and
 | `skills/principles/oop-discipline.md` | Core OOP principles, including the pre-write ladder |
 | `skills/oop/`, `lang/`, `skeleton/`, `playbooks/`, `antipatterns/` | Topic skills that workflows load on demand |
 | `skills/stability.json` | Skill maturity, explained in `docs/reference/skill-stability.md` |
-| `commands/` | Claude Code commands. The inlined workflow block in `craft`, `refactor`, `test`, and `crucible` is **generated** from the skill sources by `scripts/ci/build-commands.py`; the rest is hand-written |
+| `commands/` | Claude Code commands. The workflow block inlined in some of them is **generated** (see Checks); the rest is hand-written |
 | `.claude-plugin/`, `.codex-plugin/` | Harness packaging only; `.claude-plugin/marketplace.json` is the `forge` catalog of all three packs, kept identical across the three repositories except for which entry is `./` |
 | `examples/` | Sixteen runnable calculators: Java, Python, and experimental Kotlin, TypeScript NestJS, and Rust Axum × layered, hexagonal, hexagonal-CQRS, plus a Rust feature-slice workspace |
 | `templates/github/` | Reusable domain review for target projects |
@@ -64,8 +64,8 @@ Every PR also runs `scripts/ci/archlint.py` (`layered`, `cqrs`, `slices`) on the
 and `lint-imports` in two Python examples (`.github/workflows/arch-lint.yml`),
 and a change under `examples/` runs each example's own tests
 (`.github/workflows/examples.yml`). Run the matching steps from those files when
-you touch `examples/`, `scripts/ci/archlint.py`, `scripts/ci/archlint_rust.py`, or
-`scripts/ci/archlint_slices.py`, `scripts/ci/archlint_slices_source.py`, or `scripts/ci/archlint_cargo.py` (the Rust rules `archlint.py` imports).
+you touch `examples/` or `scripts/ci/archlint*.py` (`archlint.py` and the Rust
+rule modules it imports).
 
 After editing a workflow skill or `skills/principles/oop-discipline.md`,
 regenerate commands with `python3 scripts/ci/build-commands.py`; its `COMMANDS`
