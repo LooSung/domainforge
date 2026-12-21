@@ -11,9 +11,9 @@ Contents: Purpose · Target · Read before judging · Checks · Severity · Find
 
 ## Purpose
 
-Judge a backend change after it exists. Consult advises before or around work;
-Review reads one finished change and reports what must change before it
-merges. Review reports findings. It never applies them.
+Judge a backend change after it exists; Consult advises before or around work.
+Review reports what must change before one finished change merges, never applies a
+fix, and reads the change in the passes `workflow/review-passes.md` sets.
 
 ## Target
 
@@ -70,8 +70,7 @@ A pack file you could not open goes under **Not checked**: its rules were not ap
 5. **API contract** — status codes, error shape, validation, backward
    compatibility of existing fields and routes.
 6. **Persistence** — migrations, rollback path, indexes, data existing rows hold.
-7. **Security** — authentication, authorization scope, data exposed in
-   responses and logs.
+7. **Security** — authentication, authorization scope, data exposed in responses and logs.
 8. **Tests** — new behavior and each fixed defect has a test at the right level.
    Trace the call path; cite the line that proves the defect.
 9. **Scope** — every change maps to the stated card or PR purpose.
@@ -149,6 +148,7 @@ Write the report in the user's language.
 
 Before merge: <N> (P1 <a> · P2 <b>). Optional: <c> (P3).
 Read: <each pack file opened under Read before judging>
+Passes: <dual (A · B · verify models) | single — reason> · Dropped after verify: <n>
 
 ### P1
 ### P2
@@ -195,6 +195,6 @@ what changed. A follow-up Review re-checks those findings and the new diff only.
 
 ## Completion
 
-Report the target and base commit, the pack files read, the counts per level,
-what was not checked, and the `Next` commands when fixes are needed
-(`/domainforge:craft`, `/domainforge:test`, then `/domainforge:refactor`).
+Report the target and base commit, the passes run, the pack files read, the
+counts per level, what was not checked, and the `Next` commands when fixes are
+needed (`/domainforge:craft`, `/domainforge:test`, then `/domainforge:refactor`).
