@@ -26,7 +26,7 @@ application service orchestrates.
 5. For an advisory request, only recommend a path and do not implement.
 6. For an execution request, copy the checklist of the chosen skill, playbook, or workflow into your task list.
 7. Write the **Assumptions** block (below), then the OOP Contract, before implementing business logic. On the small path (**Size gate**), each is one line.
-8. Implement and test along the chosen path. Keep changes surgical (`oop-discipline` #13).
+8. Run the `gates.md` **Change reach** gate, then implement and test along the chosen path. Keep changes surgical (`oop-discipline` #13).
 9. Verify and report with the `gates.md` **Verification** and **Completion report** gates, plus the Craft checks below.
 
 ## Execution-path selection

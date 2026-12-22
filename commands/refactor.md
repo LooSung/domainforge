@@ -56,8 +56,9 @@ A new domain is designed domain-first. An **existing** system is refactored
 first breaks everything at once, and you can no longer tell a mistake from a
 ripple.
 
-1. **Surface** — routers, controllers, schemas. Callers are explicit here, and
-   the contract you must preserve becomes visible before you move anything.
+1. **Surface** — routers, controllers, schemas. Callers in this repository are
+   explicit here, and the contract you must preserve becomes visible before you
+   move anything.
 2. **Application** — use cases and services, following the surface you fixed.
 3. **Domain and storage** — last, once the callers above are stable.
 
@@ -97,6 +98,7 @@ the residue — otherwise the next session inherits a half-real repository.
 - [ ] State In-scope / Out-of-scope
 - [ ] Name the one decision this branch carries
 - [ ] Define the behavior and contract to preserve
+- [ ] Run the `gates.md` **Change reach** gate
 - [ ] Write characterization tests or manual reproduction scenarios
 - [ ] Work surface -> application -> domain (existing code)
 - [ ] Identify responsibility-separation candidates
@@ -216,6 +218,22 @@ document from Consult — or the work doc links one, read it before the code:
 - A conflict between the plan and the code is a stop: report it and ask.
 
 A draft or unapproved plan is evidence, not a decision.
+
+## Change reach
+
+Craft and Refactor, before changing the name, shape, or meaning of something
+already in use (port, public method, shared type, field, route, table, event).
+Skip it for new or private code.
+
+- Search what a compiler does not flag: SQL and column lists, string keys
+  and paths, serialized fields, events, config, mocks.
+- Name who uses it outside this repository: clients, sibling services,
+  jobs on the same table.
+  Read them if you can; never edit them unasked.
+
+Completion report, on either path, one line per group:
+`Reach: <consumer> — changed | unaffected | not checked (<why>)`. Write
+`unaffected` only for code you read.
 
 ## Verification
 

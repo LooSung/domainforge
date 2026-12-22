@@ -46,7 +46,7 @@ application service orchestrates.
 5. For an advisory request, only recommend a path and do not implement.
 6. For an execution request, copy the checklist of the chosen skill, playbook, or workflow into your task list.
 7. Write the **Assumptions** block (below), then the OOP Contract, before implementing business logic. On the small path (**Size gate**), each is one line.
-8. Implement and test along the chosen path. Keep changes surgical (`oop-discipline` #13).
+8. Run the `gates.md` **Change reach** gate, then implement and test along the chosen path. Keep changes surgical (`oop-discipline` #13).
 9. Verify and report with the `gates.md` **Verification** and **Completion report** gates, plus the Craft checks below.
 
 ## Execution-path selection
@@ -204,6 +204,22 @@ document from Consult — or the work doc links one, read it before the code:
 - A conflict between the plan and the code is a stop: report it and ask.
 
 A draft or unapproved plan is evidence, not a decision.
+
+## Change reach
+
+Craft and Refactor, before changing the name, shape, or meaning of something
+already in use (port, public method, shared type, field, route, table, event).
+Skip it for new or private code.
+
+- Search what a compiler does not flag: SQL and column lists, string keys
+  and paths, serialized fields, events, config, mocks.
+- Name who uses it outside this repository: clients, sibling services,
+  jobs on the same table.
+  Read them if you can; never edit them unasked.
+
+Completion report, on either path, one line per group:
+`Reach: <consumer> — changed | unaffected | not checked (<why>)`. Write
+`unaffected` only for code you read.
 
 ## Verification
 

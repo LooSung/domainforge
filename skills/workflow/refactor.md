@@ -27,8 +27,9 @@ A new domain is designed domain-first. An **existing** system is refactored
 first breaks everything at once, and you can no longer tell a mistake from a
 ripple.
 
-1. **Surface** — routers, controllers, schemas. Callers are explicit here, and
-   the contract you must preserve becomes visible before you move anything.
+1. **Surface** — routers, controllers, schemas. Callers in this repository are
+   explicit here, and the contract you must preserve becomes visible before you
+   move anything.
 2. **Application** — use cases and services, following the surface you fixed.
 3. **Domain and storage** — last, once the callers above are stable.
 
@@ -68,6 +69,7 @@ the residue — otherwise the next session inherits a half-real repository.
 - [ ] State In-scope / Out-of-scope
 - [ ] Name the one decision this branch carries
 - [ ] Define the behavior and contract to preserve
+- [ ] Run the `gates.md` **Change reach** gate
 - [ ] Write characterization tests or manual reproduction scenarios
 - [ ] Work surface -> application -> domain (existing code)
 - [ ] Identify responsibility-separation candidates
