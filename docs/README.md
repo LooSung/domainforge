@@ -20,6 +20,8 @@ Use this index to find the smallest document for the job.
 ## Project
 
 - [Positioning](project/positioning.md)
+- [Current changelog](../CHANGELOG.md)
+- [Release archive](releases/README.md)
 
 ## Guides and evidence
 
