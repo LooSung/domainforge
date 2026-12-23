@@ -123,8 +123,8 @@ These limits are intentionally measurable. They come from review focus and agent
   domain examples, mix refactoring with feature changes, or create mega-prompts,
   mega-skills, or abstractions without evidence.
 - Skills, scripts, and agent instructions are in English. Korean readers get
-  `README.ko.md` and `docs/reference/methodology.ko.md`, not per-skill
-  translations.
+  `README.ko.md`, `docs/reference/methodology.ko.md`, and the
+  `docs/guides/library-loan/*.ko.md` walkthrough, not per-skill translations.
 - Record completed user-visible changes in `CHANGELOG.md` under `Unreleased`.
   Never put future plans in tracked files.
 - Before an upgrade, new capability, architecture change, or release: if the
