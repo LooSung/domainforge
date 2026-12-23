@@ -7,7 +7,7 @@ stability: stable
 
 # Workflow — Refactor
 
-Contents: When to use · Core principles · Brownfield order · One branch, one decision · Abandoning a branch · Checklist · Output · Cleanup pass (opt-in) · Prohibited · Next step
+Contents: When to use · Core principles · Brownfield order · One branch, one decision · Abandoning a branch · Checklist · Output · Cleanup pass (opt-in) · Next step
 
 ## When to use
 When cleaning up the structure, names, responsibility boundaries, and duplication of existing or imported source while preserving behavior.
@@ -127,20 +127,9 @@ does not replace this workflow.
 - Scope it to this branch's diff. Files the refactor did not touch stay untouched.
 - It applies edits itself. Re-run tests and build afterwards.
 - Revert any edit that changes behavior or an API contract, merges two
-  implementations, or carries a second decision — the rules in **Prohibited**
-  still apply to its output.
+  implementations, or carries a second decision.
 - Record what it changed in the refactor plan's Verification section.
 - On but no such skill in this harness: say so in one line.
-
-## Prohibited
-- **No second decision in one branch** — widen only on an explicit instruction
-- **No merging two implementations during a move** — relocate, then merge separately
-- **No building on an undecided policy** — stop and ask
-- **No adding new features**
-- **No large structural change without tests/reproduction scenarios**
-- **No changing domain rules**
-- **No silently changing an existing API contract**
-- **No breaking domain purity for framework convenience**
 
 ## Next step
 After verification -> review, commit, push.

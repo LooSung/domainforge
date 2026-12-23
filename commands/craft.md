@@ -27,14 +27,13 @@ them again. Read any other file they name only when the task needs it.
 <!-- skills/workflow/craft.md -->
 # Workflow — Craft
 
-Contents: Purpose · Startup procedure · Execution-path selection · Production Gate opt-in · Size gate · Ambiguity resolution (before implementation) · Assumptions (before Contract) · OOP Contract · Craft checks · Stage boundaries
+Contents: Purpose · Startup procedure · Execution-path selection · Production Gate opt-in · Size gate · Ambiguity resolution (before implementation) · Assumptions (before Contract) · OOP Contract · Craft checks
 
 ## Purpose
 
-Run an existing backend OOP task via the smallest appropriate execution path.
-The goal is not code volume. Add or change code only when the selected path
-requires it, and keep domain behavior inside domain objects while the
-application service orchestrates.
+Run a backend OOP task via the smallest appropriate execution path. Add or
+change code only when that path requires it; the application service
+orchestrates and domain objects hold the behavior.
 
 ## Startup procedure
 
@@ -43,11 +42,10 @@ application service orchestrates.
 2. Read `skills/principles/oop-discipline.md`.
 3. Review the user request and the existing code.
 4. Select one smallest execution path from the table below.
-5. For an advisory request, only recommend a path and do not implement.
-6. For an execution request, copy the checklist of the chosen skill, playbook, or workflow into your task list.
-7. Write the **Assumptions** block (below), then the OOP Contract, before implementing business logic. On the small path (**Size gate**), each is one line.
-8. Run the `gates.md` **Change reach** gate, then implement and test along the chosen path. Keep changes surgical (`oop-discipline` #13).
-9. Verify and report with the `gates.md` **Verification** and **Completion report** gates, plus the Craft checks below.
+5. For an execution request, copy the checklist of the chosen skill, playbook, or workflow into your task list.
+6. Write the **Assumptions** block, then the **OOP Contract** (both below), before implementing business logic. On the small path (**Size gate**), each is one line.
+7. Run the `gates.md` **Change reach** gate, then implement and test along the chosen path. Keep changes surgical (`oop-discipline` #13).
+8. Verify and report with the `gates.md` **Verification** and **Completion report** gates, plus the Craft checks below.
 
 ## Execution-path selection
 
@@ -63,22 +61,19 @@ application service orchestrates.
 | Use case must both write state and publish an event or notify another system | `skills/oop/outbox.md` |
 | Anemic domain, fat controller, smart repository, god Aggregate, flat package | matching file under `skills/antipatterns/` |
 | Read/write model split, lifting complex queries off the domain, applying CQRS | `skills/oop/cqrs.md` |
-| New domain or large feature | the full existing workflow starting at `skills/workflow/discovery.md` |
-| User explicitly asks to deploy or asks about deployment, production, or operational readiness | select the normal task path, then add the `skills/workflow/production-readiness.md` gate |
+| New domain or large feature | every stage from `skills/workflow/discovery.md` to Test, with its human approvals |
+| User explicitly asks to deploy or asks about deployment, production, or operational readiness | the normal task path, plus the **Production Gate** below |
 | Not a backend OOP change (environment, tooling, docs, ops, investigation) | say so in one line; skip Assumptions and OOP Contract; keep Verification and Scope drift |
 | Advisory request that wants a recommendation only | recommend the smallest path and do not implement |
 | Execution request but a decision is missing ("make a calculator") | fill the decision via **Ambiguity resolution** below, then select a path |
 
 ## Production Gate opt-in
 
-Activate `skills/workflow/production-readiness.md` only when the user explicitly
-asks to deploy or asks about deployment, production, or operational readiness.
-A normal feature or API request must not activate it. Generic "ready" language,
-release notes, deploy-risk fields in a plan, validation, security, or
-observability alone are not opt-in signals.
-
-The gate supplements the normal execution path; it never moves operational NFR
-concerns into the domain model.
+Only that explicit request activates `skills/workflow/production-readiness.md`.
+A normal feature or API request, generic "ready" language, release notes,
+deploy-risk fields in a plan, validation, security, or observability alone do
+not. When active, complete it and report its blockers or accepted risks; it
+never moves operational NFR concerns into the domain model.
 
 ## Size gate
 
@@ -99,18 +94,17 @@ If the work grows past these limits, say so and switch to the standard path.
 
 ## Ambiguity resolution (before implementation)
 
-When the intent is execution but a decisive input is empty (language, architecture, persistence, history/query = whether CQRS, supported operations/edge cases), resolve it once before code — do not interrogate; propose defaults.
+When the intent is execution but a decisive input is empty (language, architecture, persistence, history/query = whether CQRS, supported operations/edge cases), resolve it once before code.
 
-1. Identify the missing decision dimensions.
-2. **Language and architecture must pass the `skills/lang/backend-stack.md` scope gate.** If unspecified, steer to a stack it lists; for an unsupported stack state that DomainForge does not apply (plain build only if insisted).
-3. For items you can set safely, **state the default** and proceed (e.g., in-memory, layered, four arithmetic operations).
-4. Ask only the 1–2 questions that actually change the result (architecture/scope) (e.g., "Do you need history/queries? -> add CQRS").
-5. You may offer the `examples/` calculator family (layered/hexagonal/+CQRS) as a reference menu.
-6. On resume, the Resume block's `Continue this, or a new request instead?` is that question. Do not invent a default that drops unfinished previous work.
+1. **Language and architecture must pass the `skills/lang/backend-stack.md` scope gate.** If unspecified, steer to a stack it lists; for an unsupported stack state that DomainForge does not apply (plain build only if insisted).
+2. For items you can set safely, **state the default** and proceed (e.g., in-memory, layered, four arithmetic operations).
+3. Ask only the 1–2 questions that actually change the result (architecture/scope) (e.g., "Do you need history/queries? -> add CQRS").
+4. You may offer the `examples/` calculator family (layered/hexagonal/+CQRS) as a reference menu.
+5. On resume, the Resume block's `Continue this, or a new request instead?` is that question. Do not invent a default that drops unfinished previous work.
 
 ## Assumptions (before Contract)
 
-For any standard-size Craft task that requires implementation, fill this once before the OOP Contract
+For any standard-size task that requires implementation, fill this once
 (`oop-discipline` #10). Keep it short. If nothing is uncertain, write `none` with a reason.
 
 ```markdown
@@ -126,8 +120,8 @@ options in one sentence and ask — do not silently pick one.
 
 ## OOP Contract
 
-For any standard-size Craft task that requires implementation, fill in the form below once before writing code.
-For items that do not apply, write `none` and leave a reason.
+Under the same condition, fill this once before writing code. For items that do
+not apply, write `none` and leave a reason.
 
 ```markdown
 ## OOP Contract
@@ -147,17 +141,10 @@ In addition to the `gates.md` Verification gate:
 - Spot-check relevant `skills/antipatterns/` symptoms on the diff (anemic domain, fat controller, smart repository, god Aggregate, flat package).
 - For each structure you added (Aggregate, port, layer, new type), name the invariant it protects and the user's word for it, or put it back on the ladder (`oop-discipline` #7).
 - Confirm anything a person was asked to approve was written in their words, not Contract jargon (`oop-discipline` #14).
-- Check comment discipline (`oop-discipline` #12): no narration; each new comment is a why with an existing anchor; no code changed only to match a comment.
+- Check comments on the diff against `oop-discipline` #12.
 - If the use case writes domain state, confirm Transaction Boundary names one Aggregate (`skills/oop/transaction-boundary.md`).
 - If broader review is needed, run the per-layer checks in
   `docs/reference/reviewer-checklist.md`.
-- If and only if the Production Gate was explicitly activated, complete
-  `skills/workflow/production-readiness.md` and report its blockers or accepted risks.
-
-## Stage boundaries
-
-A new domain or large feature keeps the existing Discovery -> Test stages and human approvals.
-Craft does not erase these boundaries. It performs focused work on an existing domain more strictly.
 
 <!-- skills/workflow/gates.md -->
 # Workflow — Gates
@@ -350,8 +337,7 @@ is essential only when you can name both:
 2. the **user's own word** for the thing it protects.
 
 If the name is one the user never used, the structure goes back on rung 1 and
-has to argue for itself. Naming is where accidental complexity enters disguised
-as essential.
+has to argue for itself.
 
 This rule is evidence that a structure is needed, not a reason to ask the user
 about every name. Ask only about public names — routes, endpoint paths, error
@@ -363,8 +349,7 @@ and list them once for the user to override.
 and security are never skipped at any rung.
 
 **Leave a marker for what you defer.** If you intentionally do the minimum,
-mark the spot with what you deferred and the upgrade path — so "later" never
-becomes "never".
+mark the spot with what you deferred and the upgrade path.
 
 ## 8. Encode lessons in structure
 
@@ -381,8 +366,7 @@ keeping duplication.
 - **Do not share a domain model across bounded contexts.** Even when two contexts'
   concepts look alike, they evolve differently, so duplication is correct here.
 - What you should actually consolidate is scattered *business rules* — pull them
-  into one domain behavior method. (Rules copied across services seed God Service
-  and anemic domain.)
+  into one domain behavior method.
 
 ## 10. Surface assumptions before coding
 
@@ -391,10 +375,8 @@ Before writing business logic, state what you are assuming, what you considered,
 and why this path — then proceed or ask.
 
 - If unsure, stop and name what is unclear.
-- If alternatives exist, list them briefly; do not hide the choice.
 - Prefer a simpler path when it still satisfies the request; say so.
-- This complements Ambiguity resolution in Craft: defaults are fine when safe,
-  but the default must be **visible**, not silent.
+- Defaults are fine when safe, but the default must be **visible**, not silent.
 
 Essential structure (Aggregates, ports, layer separation) is still required —
 surfacing assumptions does not license skipping Discovery/Design/Skeleton for
@@ -436,8 +418,7 @@ Contract and the code — not in what you ask someone to approve.
 - Ask for approval in the user's words: what changes, for whom, what breaks.
 - Introduce a new name only once the thing exists and the user needs to say
   it. Then define it in one line, and keep using their word for the rest.
-- An approval of a name the person cannot check is not an approval. It is the
-  cheapest way to get a wrong design blessed.
+- An approval of a name the person cannot check is not an approval.
 
 <!-- END INLINED WORKFLOW -->
 

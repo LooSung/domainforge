@@ -71,8 +71,7 @@ is essential only when you can name both:
 2. the **user's own word** for the thing it protects.
 
 If the name is one the user never used, the structure goes back on rung 1 and
-has to argue for itself. Naming is where accidental complexity enters disguised
-as essential.
+has to argue for itself.
 
 This rule is evidence that a structure is needed, not a reason to ask the user
 about every name. Ask only about public names — routes, endpoint paths, error
@@ -84,8 +83,7 @@ and list them once for the user to override.
 and security are never skipped at any rung.
 
 **Leave a marker for what you defer.** If you intentionally do the minimum,
-mark the spot with what you deferred and the upgrade path — so "later" never
-becomes "never".
+mark the spot with what you deferred and the upgrade path.
 
 ## 8. Encode lessons in structure
 
@@ -102,8 +100,7 @@ keeping duplication.
 - **Do not share a domain model across bounded contexts.** Even when two contexts'
   concepts look alike, they evolve differently, so duplication is correct here.
 - What you should actually consolidate is scattered *business rules* — pull them
-  into one domain behavior method. (Rules copied across services seed God Service
-  and anemic domain.)
+  into one domain behavior method.
 
 ## 10. Surface assumptions before coding
 
@@ -112,10 +109,8 @@ Before writing business logic, state what you are assuming, what you considered,
 and why this path — then proceed or ask.
 
 - If unsure, stop and name what is unclear.
-- If alternatives exist, list them briefly; do not hide the choice.
 - Prefer a simpler path when it still satisfies the request; say so.
-- This complements Ambiguity resolution in Craft: defaults are fine when safe,
-  but the default must be **visible**, not silent.
+- Defaults are fine when safe, but the default must be **visible**, not silent.
 
 Essential structure (Aggregates, ports, layer separation) is still required —
 surfacing assumptions does not license skipping Discovery/Design/Skeleton for
@@ -157,5 +152,4 @@ Contract and the code — not in what you ask someone to approve.
 - Ask for approval in the user's words: what changes, for whom, what breaks.
 - Introduce a new name only once the thing exists and the user needs to say
   it. Then define it in one line, and keep using their word for the rest.
-- An approval of a name the person cannot check is not an approval. It is the
-  cheapest way to get a wrong design blessed.
+- An approval of a name the person cannot check is not an approval.
