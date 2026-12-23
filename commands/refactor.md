@@ -105,6 +105,7 @@ the residue — otherwise the next session inherits a half-real repository.
 - [ ] Search for duplication, dead code, and ambiguous names
 - [ ] Check layer-dependency violations
 - [ ] Change in small steps
+- [ ] After a split, confirm it left no constant, type, or function defined twice; keep one and import it
 - [ ] After each step, verify tests/build/key scenarios
 - [ ] When Live run is on (`skills/workflow/test.md`) and an endpoint is in scope, send the same requests before the first step and after the last; responses must match
 - [ ] Record the change summary and remaining risks
@@ -171,7 +172,7 @@ does not replace this workflow.
 - **No breaking domain purity for framework convenience**
 
 ## Next step
-After verification -> review, commit, push. If a functional change is needed, split it into a separate Craft job.
+After verification -> review, commit, push.
 
 <!-- skills/workflow/gates.md -->
 # Workflow — Gates
