@@ -80,7 +80,6 @@ marker with the upgrade path for anything you intentionally defer.
 A stack whose language skill keeps SQL in a concrete private store (`lang/rust-axum-slices.md`) covers that store with the DB integration test; its use-case tests fake only the traits the stack keeps.
 
 ## Prohibited
-- **No implementing multiple use cases at once** — one at a time, next after merge.
 - **No committing domain logic without tests**
 - **No annotations on the domain** — `@Entity`, `@Component`, etc. live only in the infrastructure layer
 - **Resist the urge to add CRUD methods** — use business verbs only
