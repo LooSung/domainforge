@@ -6,6 +6,8 @@
 
 ## [Unreleased]
 
+## [2.3.2] - 2026-12-23
+
 ### Changed
 
 - **반복 문구 정리** — `craft`, `refactor`, `crucible`, `continuity`, `oop-discipline`, `SKILL.md`에서 같은 규칙을 두 번 말하던 문장을 한 곳으로 모았다. 규칙은 빼지 않았다. 설치 안내도 `docs/setup/install.md` 한 곳에 모았다. 근거: `docs/verification/trim-2026-12-23.md`.
