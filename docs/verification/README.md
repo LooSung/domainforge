@@ -63,4 +63,5 @@ without the plugin, plus Haiku and Sonnet, for v1.8.0, including the plugin
 load-path defect it found.
 
 [`trim-2026-12-23.md`](trim-2026-12-23.md) compares the trimmed `craft` and
-`refactor` text with v2.3.1: no measurable difference in either direction.
+`refactor` text with v2.3.1: no measurable difference in either
+direction, and two rules that neither version follows reliably.
