@@ -61,3 +61,6 @@ run behind the experimental `rust-axum-slices` stack.
 [`evals-2026-11-16.md`](evals-2026-11-16.md) records `claude plugin eval` with and
 without the plugin, plus Haiku and Sonnet, for v1.8.0, including the plugin
 load-path defect it found.
+
+[`trim-2026-12-23.md`](trim-2026-12-23.md) compares the trimmed `craft` and
+`refactor` text with v2.3.1: no measurable difference in either direction.

@@ -10,9 +10,8 @@ DomainForge by name in the prompt, as on Codex.
 
 ## Install
 
-```bash
-bash -c "$(curl -fsSL https://raw.githubusercontent.com/LooSung/domainforge/main/scripts/setup/bootstrap.sh)"
-```
+Run the one-line bootstrap in [install.md](install.md#latest-main); updating and
+removing are there too.
 
 Start a new Antigravity session. Check the pack and installed links:
 
@@ -69,14 +68,6 @@ for the Test route. It does not use the global link; the
 [support scope](../reference/support-scope.md) says what a pass does and does
 not show. It uses the maintainer's existing Antigravity login; the repository
 does not require provider secrets.
-
-## Update After Pull
-
-```bash
-cd ~/.domainforge && git pull && ./scripts/setup/install.sh update
-```
-
-The link follows the pull. Start a new Antigravity session afterwards.
 
 ## Limitations
 

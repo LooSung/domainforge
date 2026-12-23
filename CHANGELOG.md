@@ -6,6 +6,15 @@
 
 ## [Unreleased]
 
+### Changed
+
+- **반복 문구 정리** — `craft`, `refactor`, `crucible`, `continuity`, `oop-discipline`, `SKILL.md`에서 같은 규칙을 두 번 말하던 문장을 한 곳으로 모았다. 규칙은 빼지 않았다. 설치 안내도 `docs/setup/install.md` 한 곳에 모았다. 근거: `docs/verification/trim-2026-12-23.md`.
+- **중복 코드 정리** — 리뷰와 archlint의 겹치는 도우미를 합쳤다. 결과는 같다.
+
+### Removed
+
+- **비교 실험 도구와 기록** — `docs/proof/`, `scripts/proof/`, `docs/assets/`. 지원을 끝낸 하니스에서만 돌던 것이다. 옛 릴리스 기록은 v2.3.1 태그 링크로 바꿨다.
+
 ## [2.3.1] - 2026-12-23
 
 ### Added

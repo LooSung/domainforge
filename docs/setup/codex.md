@@ -4,15 +4,14 @@ DomainForge supports Codex through the global skill entry point at
 `skills/SKILL.md`. This is the canonical path in the
 [support scope](../reference/support-scope.md).
 
-Codex installs **skills only** — not Claude Code `commands/`. DomainForge strings
-such as `/domainforge:craft`, `/domainforge:refactor`, `/domainforge:consult`,
-`/domainforge:test`, `/domainforge:review`, and `/domainforge:jira` are **not** Codex slash commands; Codex reserves `/` for built-ins.
+Codex installs **skills only** — not Claude Code `commands/`. Codex
+reserves `/` for built-ins, so a `/domainforge:…` string fails there. Use `/skills`
+and natural language instead.
 
 ## Install
 
-```bash
-bash -c "$(curl -fsSL https://raw.githubusercontent.com/LooSung/domainforge/main/scripts/setup/bootstrap.sh)"
-```
+Run the one-line bootstrap in [install.md](install.md#latest-main); updating and
+removing are there too.
 
 Restart Codex. Check the pack and installed links:
 
@@ -82,23 +81,6 @@ Maintainers can run the authenticated positive/negative check with:
 
 This optional local check uses the maintainer's existing Codex authentication;
 the repository does not require provider secrets.
-
-## Why not DomainForge slash commands?
-
-| Harness | DomainForge `/` commands |
-|---|---|
-| Claude Code | Work — `commands/` is installed |
-| Codex CLI | **Fails** — Codex parses `/…` as its own command menu |
-
-If a DomainForge `/` command is unrecognized, you typed a Codex slash command, not an agent prompt. Use `/skills` + natural language instead.
-
-## Update After Pull
-
-```bash
-cd ~/.domainforge && git pull && ./scripts/setup/install.sh update
-```
-
-Skill content updates immediately via symlinks; restart Codex when the skill entry point or metadata changes.
 
 ## Related
 

@@ -1,14 +1,12 @@
 # Claude Code Setup
 
 DomainForge supports Claude Code through the symlink-installed skill and the
-`/domainforge:craft`, `/domainforge:refactor`, `/domainforge:consult`,
-`/domainforge:test`, `/domainforge:review`, and `/domainforge:jira` commands defined in the [support scope](../reference/support-scope.md).
+`/domainforge:*` [commands](#slash-commands) defined in the [support scope](../reference/support-scope.md).
 
 ## Install
 
-```bash
-bash -c "$(curl -fsSL https://raw.githubusercontent.com/LooSung/domainforge/main/scripts/setup/bootstrap.sh)"
-```
+Run the one-line bootstrap in [install.md](install.md#latest-main); updating and
+removing are there too.
 
 Restart Claude Code. Check the pack and installed links:
 
@@ -17,16 +15,7 @@ Restart Claude Code. Check the pack and installed links:
 ```
 
 `doctor.sh` does not execute a workflow. To verify activation, start Claude Code
-from the backend project and confirm that the commands are registered:
-
-```text
-/domainforge:craft Advise only: which path fits adding one Email value object? Do not edit files.
-/domainforge:refactor Improve the billing module structure while preserving its API and behavior.
-/domainforge:consult Review the billing boundaries without changing files.
-/domainforge:test Run the smallest useful tests for the billing approval rule.
-/domainforge:review Review the current branch
-/domainforge:jira Write one work card for the billing approval rule. Do not edit files.
-```
+from the backend project and run one of the [slash commands](#slash-commands).
 
 Maintainers can run the authenticated positive/negative check with:
 
@@ -87,20 +76,13 @@ Evidence and limits:
 /domainforge:refactor Improve imported billing structure without changing behavior
 /domainforge:consult Compare two payment designs without changing files
 /domainforge:test Strengthen unit tests for the borrow-book invariants
+/domainforge:crucible Add an overdue-fee rule, from plan to tested code
 /domainforge:review Review PR 42
 /domainforge:jira Write one work card for borrow-book. Do not edit files.
 ```
 
 **First time?** Follow the [library loan walkthrough](../guides/library-loan/README.md) step by step.
 Localized index: [KO](../guides/library-loan/README.ko.md)
-
-## Update after pull
-
-```bash
-cd ~/.domainforge && git pull && ./scripts/setup/install.sh update
-```
-
-Skill content updates immediately via symlinks; re-run `scripts/setup/install.sh update` when new link targets are added.
 
 ## Reference example
 
