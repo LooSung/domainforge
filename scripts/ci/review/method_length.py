@@ -22,6 +22,7 @@ import re
 from dataclasses import dataclass
 
 from .lang_rust import FN_HEAD as _RUST_FN, code_only as _rust_code, signature as _rust_signature
+from .source_text import blank, line_of
 
 
 @dataclass(frozen=True)
@@ -104,11 +105,12 @@ def _python_methods(content: str) -> list[MethodSpan]:
     return visitor.methods
 
 
+def _arity(params: str) -> int:
+    return len([part for part in params.split(",") if part.strip()])
+
+
 def _strip_java_noise(content: str) -> str:
-    return _JAVA_NOISE.sub(
-        lambda match: re.sub(r"[^\n]", " ", match.group()),
-        content,
-    )
+    return _JAVA_NOISE.sub(blank, content)
 
 
 def _matching_brace(content: str, opening: int) -> int | None:
@@ -134,8 +136,8 @@ def _java_methods(content: str) -> list[MethodSpan]:
         closing = _matching_brace(clean, opening)
         if closing is None:
             continue
-        start = clean.count("\n", 0, match.start()) + 1
-        end = clean.count("\n", 0, closing) + 1
+        start = line_of(clean, match.start())
+        end = line_of(clean, closing)
         arity = 0 if not match.group("params").strip() else match.group("params").count(",") + 1
         methods.append(MethodSpan(f"{name}/{arity}", start, end))
     return methods
@@ -172,7 +174,7 @@ def _expression_end(lines: list[str], first: int, indent: int) -> int:
 def _kotlin_span_end(clean: str, lines: list[str], body: re.Match, indent: int) -> int | None:
     if body.group(1) == "{":
         closing = _matching_brace(clean, body.end() - 1)
-        return None if closing is None else clean.count("\n", 0, closing) + 1
+        return None if closing is None else line_of(clean, closing)
     return _expression_end(lines, clean.count("\n", 0, body.end()) + 1, indent)
 
 
@@ -188,16 +190,15 @@ def _kotlin_methods(content: str) -> list[MethodSpan]:
         end = _kotlin_span_end(clean, lines, body, len(match.group("indent")))
         if end is None:
             continue
-        params = clean[match.end():closing]
-        arity = len([part for part in params.split(",") if part.strip()])
-        start = clean.count("\n", 0, match.start()) + 1
+        arity = _arity(clean[match.end():closing])
+        start = line_of(clean, match.start())
         methods.append(MethodSpan(f"{match.group('name')}/{arity}", start, end))
     return methods
 
 
 def _typescript_methods(content: str) -> list[MethodSpan]:
     """Block bodies only; an arrow function with an expression body is not measured."""
-    clean = _strip_java_noise(re.sub(r"`(?:\\.|[^`\\])*`", lambda m: re.sub(r"[^\n]", " ", m.group()), content))
+    clean = _strip_java_noise(re.sub(r"`(?:\\.|[^`\\])*`", blank, content))
     methods: list[MethodSpan] = []
     for match in _TS_FUNCTION.finditer(clean):
         if match.group("name") in _TS_CONTROL:
@@ -207,10 +208,9 @@ def _typescript_methods(content: str) -> list[MethodSpan]:
         brace = None if body is None else _matching_brace(clean, body.end() - 1)
         if brace is None:
             continue
-        params = clean[match.end():closing]
-        arity = len([part for part in params.split(",") if part.strip()])
-        start = clean.count("\n", 0, match.start()) + 1
-        end = clean.count("\n", 0, brace) + 1
+        arity = _arity(clean[match.end():closing])
+        start = line_of(clean, match.start())
+        end = line_of(clean, brace)
         methods.append(MethodSpan(f"{match.group('name')}/{arity}", start, end))
     return methods
 
@@ -255,10 +255,9 @@ def _rust_methods(content: str) -> list[MethodSpan]:
         brace = None if body is None else _matching_brace(clean, body)
         if brace is None:
             continue
-        params = clean[sig[0] + 1:sig[1]]
-        arity = len([part for part in params.split(",") if part.strip()])
-        start = clean.count("\n", 0, match.start()) + 1
-        end = clean.count("\n", 0, brace) + 1
+        arity = _arity(clean[sig[0] + 1:sig[1]])
+        start = line_of(clean, match.start())
+        end = line_of(clean, brace)
         methods.append(MethodSpan(f"{match.group('name')}/{arity}", start, end, _is_match_table(clean, body, brace)))
     return methods
 

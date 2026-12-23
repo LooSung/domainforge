@@ -23,7 +23,6 @@ import os
 import re
 import shutil
 import subprocess
-import sys
 import tempfile
 from typing import List
 
@@ -44,10 +43,6 @@ from .model import (
     SCOPE_FILE,
     Violation,
 )
-
-_CI_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-if _CI_DIR not in sys.path:
-    sys.path.insert(0, _CI_DIR)
 
 import archlint  # noqa: E402
 import archlint_slices  # noqa: E402

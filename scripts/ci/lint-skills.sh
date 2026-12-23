@@ -91,28 +91,11 @@ check_command() {
   fi
 }
 
-check_claude_manifest_paths() {
-  local file="$PACK_DIR/.claude-plugin/plugin.json"
-  if python3 -c 'import json,sys
-d=json.load(open(sys.argv[1]))
-assert isinstance(d.get("repository"), str)
-assert d.get("skills") == ["./skills/"]
-assert d.get("commands") == ["./commands/"]' "$file"; then
-    ok ".claude-plugin component paths"
+check_manifests() {
+  if python3 "$PACK_DIR/scripts/ci/check-harness-packaging.py" "$PACK_DIR"; then
+    ok "plugin manifests and harness packaging"
   else
-    fail ".claude-plugin/plugin.json: invalid repository or component paths"
-  fi
-}
-
-check_manifest_versions() {
-  local versions
-  versions="$(for file in .claude-plugin/plugin.json .codex-plugin/plugin.json; do
-    python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["version"])' "$PACK_DIR/$file"
-  done)"
-  if [ "$(printf '%s\n' "$versions" | sort -u | wc -l | tr -d ' ')" = "1" ]; then
-    ok "plugin manifest versions match"
-  else
-    fail "plugin manifest versions do not match"
+    fail "plugin manifests or harness packaging"
   fi
 }
 
@@ -152,7 +135,7 @@ done < <(find "$PACK_DIR/skills" -name '*.md' -print0)
 cyan "--- Plugin manifests"
 check_json_file "$PACK_DIR/.claude-plugin/plugin.json"
 check_json_file "$PACK_DIR/.codex-plugin/plugin.json"
-check_manifest_versions
+check_manifests
 
 cyan "--- Harness packaging"
 check_command craft
@@ -161,7 +144,6 @@ check_command consult
 check_command test
 check_command jira
 check_command review
-check_claude_manifest_paths
 if python3 "$PACK_DIR/scripts/ci/build-commands.py" --check >/dev/null; then
   ok "commands match skills (inlined workflows)"
 else

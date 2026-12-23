@@ -47,18 +47,12 @@ function, and a factory in another file are not seen.
 """
 from __future__ import annotations
 
-import os
 import re
-import sys
 from typing import Dict, List, Optional, Tuple
 
-_CI_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-if _CI_DIR not in sys.path:
-    sys.path.insert(0, _CI_DIR)
-
-from archlint_rust import (  # noqa: E402,F401
+from archlint_rust import (  # noqa: F401
     FN_HEAD, angle_end, code_only, inline_modules as _inline_modules, is_test_file, matching, signature)
-from .source_text import line_of  # noqa: E402
+from .source_text import line_of
 
 EXTENSIONS = (".rs",)
 
@@ -203,10 +197,6 @@ def _fields(content: str, module: Optional[List[str]]) -> Dict[str, Tuple[int, i
         elif opening is not None:
             fields.update(_tuple_fields(text, opening, matching(text, opening, "()"), name, scope))
     return fields
-
-
-def public_mutable_fields(content: str) -> Dict[str, int]:
-    return {name: start for name, (start, _end, _reach) in _fields(content, None).items()}
 
 
 def public_mutable_fields_at(path: str, content: str) -> Dict[str, Tuple[int, int, int]]:

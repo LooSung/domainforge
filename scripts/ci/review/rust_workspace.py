@@ -14,16 +14,10 @@ Without tomllib (Python < 3.11) no workspace is read. Pure stdlib.
 """
 from __future__ import annotations
 
-import os
 import posixpath
-import sys
 from typing import Callable, Dict, FrozenSet, Iterable, List, Optional
 
-_CI_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-if _CI_DIR not in sys.path:
-    sys.path.insert(0, _CI_DIR)
-
-import archlint_slices  # noqa: E402
+import archlint_slices
 
 
 def _clean(path: str) -> str:

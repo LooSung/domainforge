@@ -51,8 +51,8 @@ DEPTH = {"(": 1, "[": 1, ")": -1, "]": -1}
 INLINE_MOD = re.compile(r"\bmod\s+(?:r#)?(\w+)\s*\{")
 
 
-def _blank(match):
-    return re.sub(r"[^\n]", " ", match.group())
+def _blank(text):
+    return re.sub(r"[^\n]", " ", text)
 
 
 def matching(text, opening, pair="{}"):
@@ -77,7 +77,7 @@ def _strip_noise(text):
     parts, pos = [], 0
     for match in iter(lambda: NOISE.search(text, pos), None):
         end = _block_comment_end(text, match.end()) if match.group() == "/*" else match.end()
-        parts += [text[pos:match.start()], re.sub(r"[^\n]", " ", text[match.start():end])]
+        parts += [text[pos:match.start()], _blank(text[match.start():end])]
         pos = end
     return "".join(parts) + text[pos:]
 
@@ -88,7 +88,7 @@ def code_only(text):
     match = TEST_MODULE.search(clean)
     while match:
         end = matching(clean, match.end() - 1) + 1
-        clean = clean[:match.start()] + re.sub(r"[^\n]", " ", clean[match.start():end]) + clean[end:]
+        clean = clean[:match.start()] + _blank(clean[match.start():end]) + clean[end:]
         match = TEST_MODULE.search(clean, end)
     return clean
 
