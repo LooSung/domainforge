@@ -152,7 +152,6 @@ calc.popEvents();
 - 설정: [Claude Code](docs/setup/claude-code.md) · [Codex](docs/setup/codex.md) ·
   [Antigravity](docs/setup/antigravity.md) · [설치·업데이트·제거](docs/setup/install.md)
 - [지원 범위](docs/reference/support-scope.md) ·
-  [Proof 실행 결과](docs/proof/README.md) (중립 결과 포함, 일반적 효과 주장 아님) ·
   [한국어 방법론 가이드](docs/reference/methodology.ko.md) · [전체 문서](docs/README.md)
 - [변경 이력](CHANGELOG.md) · [기여 가이드](.github/CONTRIBUTING.md) ·
   [메인테이너용 에이전트 노트](AGENTS.md)

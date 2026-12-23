@@ -21,13 +21,11 @@ Use this index to find the smallest document for the job.
 
 - [Positioning](project/positioning.md)
 - [Current changelog](../CHANGELOG.md)
-- [Release archive](releases/README.md)
 
 ## Guides and evidence
 
 - [Library loan walkthrough](guides/library-loan/README.md)
 - [Harness guardrails for long or parallel runs](guides/harness-guardrails.md)
-- [Methodology proof](proof/README.md)
 - [Harness verification](verification/README.md)
 
 Agent-facing canonical instructions remain under [`../skills/`](../skills/); the

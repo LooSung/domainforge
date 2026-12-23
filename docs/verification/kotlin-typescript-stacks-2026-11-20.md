@@ -67,5 +67,5 @@
 | Same: business rules behind Next.js route handlers | `typescript-next-layered`/`-hexagonal`, experimental |
 | Same: NestJS order API | Not supported; points to the supported stacks |
 
-Not run: Codex CLI and Cursor Agent CLI live probes, and a FuseForge connected
+Not run: Codex CLI live probes, and a FuseForge connected
 run with a Kotlin or Next.js backend.

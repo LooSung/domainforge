@@ -38,8 +38,6 @@ target/
 docs/planning/management.md
 docs/planning/management-archive.md
 
-# Legacy/invalid local proof runs (valid runs are created outside this repository)
-.proof-runs/
 
 # Legacy DomainForge continuity path; disabled for this repository
 .craft/

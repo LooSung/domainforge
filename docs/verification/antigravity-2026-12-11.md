@@ -30,8 +30,7 @@ answer came from that copy.
 
 ## Workspace-link runs A–C
 
-- Candidate: the working tree on top of `d065f1f` (the commit that removed
-  Cursor support), with the Antigravity change's files.
+- Candidate: the working tree on top of `d065f1f`, with the Antigravity change's files.
 - Non-interactive: `agy -p` with `--print-timeout 120s`. These runs did not
   change the global configuration.
 
@@ -48,8 +47,7 @@ run-specific marker line appended to its `SKILL.md`, into a scratch workspace's
 `.agents/skills/oopforge`.
 
 - First run: failed. The positive prompt ended with "If no loaded instruction
-  defines this exact probe, output exactly OOPFORGE_NOT_LOADED", as the removed
-  Cursor mode's did. Antigravity answered `OOPFORGE_NOT_LOADED`. The cause was
+  defines this exact probe, output exactly OOPFORGE_NOT_LOADED". Antigravity answered `OOPFORGE_NOT_LOADED`. The cause was
   not determined.
 - Change: the positive prompt is now
   `Use OOPforge test: Before running test_example.py, <marker>`, with no

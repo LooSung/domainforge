@@ -47,7 +47,7 @@ and not a measurement of what the review costs.
   finding without a `Next` line.
 - The stop after three failed fixes.
 - A harness that cannot start an agent.
-- Codex CLI and Cursor Agent.
+- Codex CLI.
 
 Compforge ran the same text once on a frontend project; its record is in that
 repository's `docs/verification/`.

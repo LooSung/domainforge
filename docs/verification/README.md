@@ -1,7 +1,7 @@
 # Harness verification
 
-Harness verification is release evidence, separate from the methodology
-experiments under [`../proof/`](../proof/).
+Harness verification is release evidence: it shows what was run, not that the
+pack improves results.
 
 When a compatibility baseline is refreshed, its record includes:
 

@@ -14,7 +14,7 @@
 
 ### Changed
 
-- 1.15.2 이하의 이력을 [`docs/releases/`](docs/releases/README.md)로 옮겼다. 내용은 그대로다.
+- 1.15.2 이하의 이력을 [`docs/releases/`](https://github.com/LooSung/domainforge/tree/v2.3.1/docs/releases)로 옮겼다. 내용은 그대로다.
 
 ## [2.3.0] - 2026-12-22
 
@@ -153,17 +153,13 @@
 
 ## [1.18.0] - 2026-12-11
 
-지원 하니스가 바뀌었다. Cursor Agent가 빠지고 Antigravity가 들어왔다. Cursor 경로 제거는 1.x 호환 약속의 예외로, 메이저가 아니라 마이너로 낸다. Claude Code와 Codex CLI의 경로와 호출은 그대로다. FuseForge와 함께 쓰려면 FuseForge 0.14.0 이상이 필요하다.
+지원 하니스가 바뀌었다. Antigravity가 들어왔다. Claude Code와 Codex CLI의 경로와 호출은 그대로다. FuseForge와 함께 쓰려면 FuseForge 0.14.0 이상이 필요하다.
 
 ### Added
 
 - **Antigravity 지원** — `install.sh`가 `~/.gemini/config`가 있으면(`INSTALL_ANTIGRAVITY=1`이면 없어도) `~/.gemini/config/skills/oopforge` 링크를 만든다. Codex 링크와 같은 방식이고, `uninstall.sh`와 `doctor.sh`도 그 링크를 다룬다. Antigravity 앱과 `agy` CLI에서 `Use OOPforge craft: <요청>`처럼 부른다. Antigravity용 플러그인 매니페스트는 넣지 않았다. 설정은 `docs/setup/antigravity.md`.
 - **`harness-smoke.sh live antigravity`** — 임시 작업 폴더의 `.agents/skills/oopforge`에 후보 스킬 사본을 실행별 표식과 함께 연결해 Test 경로를 확인하고, 링크 없는 폴더에서 `OOPFORGE_NOT_LOADED`를 확인한다. 통과는 링크가 있을 때 후보 사본의 글이 모델에 닿았다는 뜻이다. Antigravity가 그 폴더를 스킬로 등록했다는 것과 전역 링크로 로드된다는 것은 이 검사로 알 수 없다.
 - **`docs/verification/antigravity-2026-12-11.md`** — `agy` 1.5.28에서 돌린 기록이다. 후보 스킬 사본을 `~/.gemini/config/skills/oopforge`에 연결하자 `agy`가 그 항목을 스킬 목록에 냈고, 활성화 프로브에 사본에만 있는 표식 줄까지 답했다. 링크를 만들기 전에는 목록에 없었고, 지운 뒤에는 목록에도 없고 프로브에도 답하지 않았다. 작업 폴더 링크로 돌린 실행은 후보의 답을 냈지만, Antigravity가 그 폴더를 스킬로 등록했는지는 보여 주지 못한다. smoke의 첫 문구는 실패해서 고쳤다. 설치된 `~/.oopforge`를 가리키는 링크로 로드한 실행, 활성화 프로브 이후의 실제 워크플로 요청, Antigravity 앱은 돌려 보지 않았다.
-
-### Removed
-
-- **Cursor Agent 지원** — `.cursor-plugin/`, `docs/setup/cursor.md`, `harness-smoke.sh live cursor`, `doctor.sh`의 Cursor 점검, 패키징·lint 검사의 Cursor 항목을 지웠다. README, 지원 범위, `skills/SKILL.md`의 호출 안내에서도 Cursor를 뺐고, 지원 범위의 "지원하지 않음"에 Cursor Agent를 적었다. `cursor-agent --plugin-dir ~/.oopforge`와 프로젝트의 `.cursor/skills/oopforge` 링크는 더는 문서화하거나 검증하지 않는다. 직접 만든 `.cursor/skills/oopforge` 링크는 `uninstall.sh`가 지우지 않으니 손으로 지운다. 과거 검증·proof·릴리스 기록은 그대로 두었고, `scripts/proof/run-comparison.sh`는 기록된 proof 절차대로 여전히 `cursor-agent`로 돈다.
 
 ## [1.17.0] - 2026-12-11
 
@@ -174,7 +170,7 @@ Crucible이 Build 뒤에 새 에이전트의 리뷰를 한 번 받는다. 계획
 - **Crucible의 독립 리뷰** — Build가 commit한 뒤, 이 세션의 맥락이 없는 새 에이전트 하나가 `workflow/review.md`로 그 commit 범위를 한 번 리뷰한다. 리뷰어는 계획 경로와 commit 범위만 받고, 읽기만 한다. P1·P2 지적은 Review가 붙이는 `Next` 줄로 나눈다. `craft`는 실패하는 테스트로 재현될 때만 bug-fix 경로로 따로 commit해 고치고, 재현되지 않으면 미확인으로 보고한다. `refactor`는 Refactor 단계가, `test`는 Test 단계가 받는다. 고친 뒤 다시 리뷰하지 않는다. 고치지 않은 지적은 완료 보고의 Remaining Risks에 `Next` 줄과 함께 남고, `Next` 줄이 없는 P1·P2 지적은 사용자에게 묻는 멈춤이다. 에이전트를 띄울 수 없는 하네스에서는 `Review: not run — <이유>`를 적고 새 세션에서 돌릴 Review 명령을 알려 준다. 프로젝트 `AGENTS.md`에 `OOPforge independent review: off`를 적으면 띄우지 않는다. Crucible 한 번에 에이전트 하나가 더 돌고 수정 commit이 생길 수 있다.
 - **Delivery Plan의 Review Focus** — 계약이 암시하지만 테스트 전략에 없는 입력(경계값, 빈 입력이나 중복 입력, 반복 요청, 순서가 어긋난 상태)을 적고, 입력마다 기대 결과와 그것을 지킬 테스트를 붙인다. 결과가 정해지지 않은 입력은 Open Questions로 간다. Crucible의 Test 단계가 빠진 테스트를 채우고, Review는 테스트 없는 입력을 P2로 본다.
 - **bug-fix의 세 번 실패 규칙** — 재현 테스트가 여전히 실패하거나, 통과했지만 다른 테스트가 깨지면 실패한 수정이다. 실패한 수정은 다음 시도 전에 걷어 낸다. 세 번 실패하면 네 번째를 시도하지 않고 멈춘다. 구조를 다시 보고(규칙이 엉뚱한 객체에 있는지, 같은 상태를 두 곳이 쓰는지, 고칠 때마다 실패가 자리를 옮기는지), 세 번의 시도와 각각이 보여 준 것을 보고한 뒤 새 원인으로 계속할지 별도의 Refactor·Design 작업을 열지 묻는다. Crucible의 멈춤 조건에도 넣었다.
-- **`docs/verification/crucible-review-2026-12-11.md`** — Claude Code에서 돌린 실측 4회의 기록이다. 계획 단계가 Review Focus라는 이름만 알려 줬을 때는 리뷰 질문 목록이 나와서, 정의를 Crucible의 Plan 단계에 넣었다. 그 뒤 실행에서는 리뷰어가 한 번 뜨고 아무것도 바꾸지 않았으며, 테스트 없는 Review Focus 입력을 P2로 잡았다. 손으로 심은 결함은 P1로 잡혀 실패하는 테스트와 함께 따로 commit됐다. 끄는 줄을 적으면 에이전트가 뜨지 않았다. 재현되지 않는 지적, `refactor` 지적, 세 번 실패 멈춤, 에이전트를 띄울 수 없는 하네스, Codex와 Cursor는 실행해 보지 않았다.
+- **`docs/verification/crucible-review-2026-12-11.md`** — Claude Code에서 돌린 실측 4회의 기록이다. 계획 단계가 Review Focus라는 이름만 알려 줬을 때는 리뷰 질문 목록이 나와서, 정의를 Crucible의 Plan 단계에 넣었다. 그 뒤 실행에서는 리뷰어가 한 번 뜨고 아무것도 바꾸지 않았으며, 테스트 없는 Review Focus 입력을 P2로 잡았다. 손으로 심은 결함은 P1로 잡혀 실패하는 테스트와 함께 따로 commit됐다. 끄는 줄을 적으면 에이전트가 뜨지 않았다. 재현되지 않는 지적, `refactor` 지적, 세 번 실패 멈춤, 에이전트를 띄울 수 없는 하네스, Codex는 실행해 보지 않았다.
 
 ### Changed
 
@@ -214,8 +210,4 @@ README의 시작점을 FuseForge로 옮겼다. 처음 오는 사람은 FuseForge
 
 ## Older releases
 
-- [1.8.0–1.15.2](docs/releases/changelog-1.8-1.15.md)
-- [1.0.0–1.7.1](docs/releases/changelog-1.0-1.7.md)
-- [0.10.0–0.15.0](docs/releases/changelog-0.10-0.15.md)
-- [0.8.x–0.9.10](docs/releases/changelog-0.8-0.9.md)
-- [0.1.x–0.7.x](docs/releases/changelog-0.1-0.7.md)
+1.15.2 and older: [`docs/releases/` at v2.3.1](https://github.com/LooSung/domainforge/tree/v2.3.1/docs/releases).

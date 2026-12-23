@@ -16,8 +16,7 @@ DomainForge는 **백엔드 OOP/DDD에 수직 특화된 방법론 + 아키텍처 
 - 대상 스택: **Java(Spring) / Python(FastAPI)** 백엔드. 실험적으로 Kotlin(Spring), TypeScript(NestJS), Rust(Axum).
 - 푸는 문제: 제약이 없으면 AI 에이전트가 레이어/도메인 경계를 무너뜨린다(God Service, anemic domain).
   명시적 제약(스킬 + 하드룰 + CI 강제 + 휴먼 체크포인트)으로 위반과 재작업을
-  줄이는 것이 목표다. 현재 공개 proof는 제한된 조건의 초기 결과이며 일반
-  효과를 증명하지 않는다.
+  줄이는 것이 목표다.
 - 핵심 지표는 토큰 절감이 아니라 **아키텍처 위반율**과 **재작업률**이다.
 
 용어 대응: skills = 문법, 하드룰 = 린트, `examples/` = 표준 구현, install·commands = 런타임.

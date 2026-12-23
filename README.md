@@ -156,8 +156,7 @@ Blocking gates are opt-in; see the
 - Setup: [Claude Code](docs/setup/claude-code.md) · [Codex](docs/setup/codex.md) ·
   [Antigravity](docs/setup/antigravity.md) · [Install, update, remove](docs/setup/install.md)
 - [Support scope](docs/reference/support-scope.md) ·
-  [Proof runs](docs/proof/README.md), neutral ones included; no general
-  effectiveness claim · [All docs](docs/README.md)
+  [All docs](docs/README.md)
 - [Changelog](CHANGELOG.md) · [Contributing](.github/CONTRIBUTING.md) ·
   [Agent notes for maintainers](AGENTS.md)
 

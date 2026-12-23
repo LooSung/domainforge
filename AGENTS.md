@@ -31,7 +31,6 @@ Sister packs: [Compforge](https://github.com/LooSung/compforge) (frontend) and
 | `examples/` | Sixteen runnable calculators: Java, Python, and experimental Kotlin, TypeScript NestJS, and Rust Axum × layered, hexagonal, hexagonal-CQRS, plus a Rust feature-slice workspace |
 | `templates/github/` | Reusable domain review for target projects |
 | `scripts/setup/`, `scripts/ci/` | Install lifecycle, CI checks, and `archlint.py` |
-| `scripts/proof/` | Control-versus-DomainForge comparison runner and evaluator; protocol in `docs/proof/README.md` |
 | `evals/` | `claude plugin eval` cases (prompt and graders) |
 | `docs/` | Human docs, indexed by `docs/README.md` |
 
@@ -44,8 +43,6 @@ CI runs these; all must pass before a change is done:
 python3 scripts/ci/test-doc-links.py
 python3 scripts/ci/test-run-with-timeout.py
 python3 scripts/ci/test-harness-smoke.py
-python3 scripts/ci/test-proof-evaluator.py
-python3 scripts/ci/test-proof-runner.py
 python3 scripts/ci/test-review.py
 python3 scripts/ci/test-review-extended.py
 python3 scripts/ci/test-review-slices.py

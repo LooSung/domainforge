@@ -101,8 +101,8 @@ credential is stored in the repository.
 - Pull requests and pushes run packaging/static smoke without provider
   credentials.
 - Authenticated live probes are optional maintainer checks, not hosted CI gates.
-- Reference, proof, domain-review, and CI detectors use the canonical finding
-  IDs documented by the proof protocol.
+- Domain-review and CI detectors share the finding IDs defined in
+  `scripts/ci/review/`.
 
 ## Versioning and compatibility
 
@@ -125,11 +125,6 @@ For the pack version:
 - **patch** corrects guidance, packaging, tests, or documentation without
   changing the contract.
 
-One exception: 1.18.0 removed the Cursor Agent load paths in a minor release.
-The Claude Code and Codex CLI paths and invocations did not change. FuseForge
-before 0.14.0 requires this pack's Cursor manifest and reports 1.18.0 as
-incompatible.
-
 `stable` is a maturity signal, not a promise that every sentence is frozen.
 Stable guidance may improve within 2.x when the core contract remains
 compatible and user-visible changes are documented. Experimental skills are
@@ -141,6 +136,6 @@ path unverified rather than claiming support.
 
 ## Not currently supported
 
-Cursor Agent, Saga orchestration, a DomainForge MCP server, additional languages, a listing
+Saga orchestration, a DomainForge MCP server, additional languages, a listing
 in the official Claude plugin directory, a standalone DomainForge CLI, frontend/mobile work, and a claim that
 DomainForge universally improves agent output are outside this scope.

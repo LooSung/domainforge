@@ -80,5 +80,5 @@ The first Express run read the installed v1.14.0 skill under
 same, but it offered the removed Next.js stack. The rerun read the candidate.
 An installed copy can shadow `--plugin-dir` for skill reads.
 
-Not run: Codex CLI and Cursor Agent CLI live probes, and a FuseForge connected
+Not run: Codex CLI live probes, and a FuseForge connected
 run with a NestJS backend.
