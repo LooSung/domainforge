@@ -90,7 +90,8 @@ For one finished diff, branch, or pull request, recommend `/domainforge:review`
 
 Read the target project's rules first. Load only relevant DomainForge Hard Rules,
 anti-patterns, and `{pack}/docs/reference/reviewer-checklist.md` sections. `{pack}`
-is `$DOMAINFORGE_HOME`, else `~/.domainforge`, or the plugin root in a plugin install.
+is `$DOMAINFORGE_HOME`, else `~/.domainforge`; when neither exists, the parent of the real
+`skills/` folder this pack was loaded from.
 
 Output:
 

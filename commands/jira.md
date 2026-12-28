@@ -13,8 +13,8 @@ Assumptions
 OOP Contract
 ```
 
-When the parent epic or story already exists and the request is to create its
-child issues, read and execute the first path that exists:
+When the parent epic or story already exists and the request is only to create
+its child issues, read and execute the first path that exists:
 
 1. `${CLAUDE_PLUGIN_ROOT}/skills/workflow/jira-children.md` — session plugin
 2. `~/.claude/skills/domainforge/workflow/jira-children.md` — symlink install
