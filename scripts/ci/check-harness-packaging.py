@@ -140,7 +140,7 @@ def check_contracts(root: pathlib.Path) -> None:
             "## 작업 내용",
             "## 현상",
             "## 결과",
-            "Never create a second issue",
+            "Never create a second issue, except children this request asks for",
         ),
     )
     check_contract(root, "commands/review.md", ("workflow/review.md",))

@@ -144,7 +144,8 @@ In addition to the `gates.md` Verification gate:
 - Check comments on the diff against `oop-discipline` #12.
 - If the use case writes domain state, confirm Transaction Boundary names one Aggregate (`skills/oop/transaction-boundary.md`).
 - If broader review is needed, run the per-layer checks in
-  `docs/reference/reviewer-checklist.md`.
+  `{pack}/docs/reference/reviewer-checklist.md` (`{pack}` is `$DOMAINFORGE_HOME`, else
+  `~/.domainforge`, or the plugin root in a plugin install).
 
 <!-- skills/workflow/gates.md -->
 # Workflow — Gates

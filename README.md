@@ -85,7 +85,7 @@ Start your agent from **your backend project**, not from `~/.domainforge`:
 | `test` | Run, write, or strengthen tests | Changes production behavior; E2E and infrastructure need approval |
 | `crucible` | Plan → build → refactor → test one change in one request, with one independent review of the build | Builds before you approve the plan |
 | `review` | P1/P2/P3 findings on one diff, branch, or PR | Changes code or posts to a PR unless asked |
-| `jira` | One Jira card, or the child tasks of one epic or story | Touches anything but those issues |
+| `jira` | One Jira card, the child tasks of one epic or story, or both together | Touches anything but those issues |
 
 Not sure which one? Use `craft`. It picks the smallest path.
 

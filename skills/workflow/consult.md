@@ -89,7 +89,8 @@ For one finished diff, branch, or pull request, recommend `/domainforge:review`
 (`workflow/review.md`) instead and stop.
 
 Read the target project's rules first. Load only relevant DomainForge Hard Rules,
-anti-patterns, and `docs/reference/reviewer-checklist.md` sections.
+anti-patterns, and `{pack}/docs/reference/reviewer-checklist.md` sections. `{pack}`
+is `$DOMAINFORGE_HOME`, else `~/.domainforge`, or the plugin root in a plugin install.
 
 Output:
 

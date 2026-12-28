@@ -34,7 +34,7 @@ intents, such as `Use DomainForge craft: …`. Setup is in
 
 ## Project vs pack (paths)
 
-- **Pack** — `~/.domainforge` or `$DOMAINFORGE_HOME`; when loaded as a Claude Code plugin, the plugin root (the parent of this `skills/` directory): skills, commands, examples. Not where user app code lives.
+- **Pack** (`{pack}`) — `$DOMAINFORGE_HOME`, else `~/.domainforge`; when loaded as a Claude Code plugin, the plugin root (the parent of this `skills/` directory): skills, commands, examples. Not where user app code lives.
 - **Target project** — the repo the user is working on; start the agent **from this directory** (`cd your-project && codex`).
 - **DomainForge maintenance** — if the user asks to change DomainForge itself, the pack repository is the work target; do not reject it as the wrong directory.
 - User file paths (`docs/foo.md`, `@path`, absolute paths) resolve against the confirmed work target. For app work this is the target project, never the pack. If missing, ask for an absolute path — do not search only under `~/.domainforge`.
@@ -47,7 +47,7 @@ intents, such as `Use DomainForge craft: …`. Setup is in
 | `/domainforge:test …` (Claude) or `Use DomainForge test: …` (Codex/Antigravity) | `workflow/test.md` + `workflow/gates.md` | verify, write, or strengthen tests within an explicit test-only write scope |
 | `/domainforge:crucible …` (Claude) or `Use DomainForge crucible: …` (Codex/Antigravity) | `workflow/crucible.md` + `workflow/gates.md`; each stage's file read on entry | Consult plan → stop for approval → Craft → one independent review → Refactor when earned → Test gap pass; one report |
 | `/domainforge:review …` (Claude) or `Use DomainForge review: …` (Codex/Antigravity) | `workflow/review.md` | P1/P2/P3 findings on one diff, branch, or pull request at a recorded base commit; posts only on explicit request |
-| `/domainforge:jira …` (Claude) or `Use DomainForge jira: …` (Codex/Antigravity) | `workflow/jira-card.md`; `workflow/jira-children.md` for the children of one existing epic or story | one card, or that parent's `[F.E]` `[B.E]` `[AI]` `[DOC]` tasks; writes to Jira only on explicit request |
+| `/domainforge:jira …` (Claude) or `Use DomainForge jira: …` (Codex/Antigravity) | `workflow/jira-card.md`; `workflow/jira-children.md` for the children of one epic or story; both when one request asks for both | one card, that parent's `[F.E]` `[B.E]` `[AI]` `[DOC]` tasks, or both; writes to Jira only on explicit request |
 
 Use Craft as the default when the user does not know which path fits. Existing Craft refactor requests remain valid for v2.x compatibility; the explicit Refactor intent narrows authorization to behavior-preserving work. Do not force the full Discovery→Test pipeline for small, focused tasks.
 
